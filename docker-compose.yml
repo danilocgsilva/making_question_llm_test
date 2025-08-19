@@ -1,0 +1,9 @@
+services:
+  ia_hugginface_respondendo_perguntas_api:
+    build:
+      context: .
+    container_name: ia_hugginface_respondendo_perguntas_api
+    volumes:
+      - ./app:/app
+    ports:
+      - "5000:5000"
