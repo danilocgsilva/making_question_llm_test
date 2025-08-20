@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='dark.css') }}">
+</head>
+
+<body>
+    <section class="hero is-dark">
+        <div class="hero-body">
+            <h1 class="title has-text-centered">LLM</h1>
+            <p class="subtitle has-text-centered">Conects to the IA backend</p>
+        </div>
+    </section>
+
+    <!-- 3️⃣ A card with a button -->
+    <section class="section is-dark">
+        <div class="container">
+
+            <div class="card" style="margin: auto;">
+                <header class="card-header">
+                    <p class="card-header-title">LLM</p>
+                </header>
+                <div class="card-content">
+                    <div class="content">
+                        <form action="">
+                            <div class="two-columns">
+                                <div class="field">
+                                    <label class="label is-dark" for="context">Context</label>
+                                    <textarea id="context" class="textarea is-medium is-bordered"></textarea>
+                                </div>
+                                <div class="field">
+                                    <label class="label is-dark" for="question">Question</label>
+                                    <textarea id="question" class="textarea is-medium is-bordered"></textarea>
+                                </div>
+                            </div>
+                        </form>
+                        <p>The message is:</p>
+                        <p>{{ message }}</p>
+                    </div>
+                </div>
+                <!-- <footer class="card-footer">
+                    <a href="#" class="card-footer-item button is-link is-light">Learn more</a>
+                </footer> -->
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bulma@0.9.4/js/bulma.min.js"></script>
+
+</body>
+
+</html>
