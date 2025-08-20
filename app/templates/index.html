@@ -24,24 +24,27 @@
 
             <div class="card" style="margin: auto;">
                 <header class="card-header">
-                    <p class="card-header-title">LLM</p>
+                    <p class="card-header-title is-dark">Context sample: In our e-commerce, you can make payments using credit card, debit card, Apple Pay, or through bank transfers.</p>
+                    <p class="card-header-title is-dark">Question sample: What are the payment options available?</p>
                 </header>
                 <div class="card-content">
                     <div class="content">
-                        <form action="">
+                        <form method="POST">
                             <div class="two-columns">
                                 <div class="field">
                                     <label class="label is-dark" for="context">Context</label>
-                                    <textarea id="context" class="textarea is-medium is-bordered"></textarea>
+                                    <textarea name="context" id="context" class="textarea is-medium is-bordered">{{ model_view.context }}</textarea>
                                 </div>
                                 <div class="field">
                                     <label class="label is-dark" for="question">Question</label>
-                                    <textarea id="question" class="textarea is-medium is-bordered"></textarea>
+                                    <textarea name="question" id="question" class="textarea is-medium is-bordered">{{ model_view.question }}</textarea>
                                 </div>
                             </div>
+                            <input class="button" type="submit" value="Submeter" />
                         </form>
-                        <p>The message is:</p>
-                        <p>{{ message }}</p>
+                        {% if model_view.should_render %}
+                            {% include "template_return.html" %}
+                        {% endif %}
                     </div>
                 </div>
                 <!-- <footer class="card-footer">
